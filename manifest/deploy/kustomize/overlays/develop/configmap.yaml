@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: template-single-configmap
+data:
+  config.yaml: |
+    server:
+      address:     ":8000"
+      openapiPath: "/api.json"
+      swaggerPath: "/swagger"
+
+    websocket:
+      path: "/ws"
+
+    kafka:
+      brokers: ["localhost:9092"]
+      topic: "ws-topic"
+      groupID: "ws-consumer"
+      startOldest: true
+      tls: false
+      sasl:
+        enable: false
+        mechanism: "PLAIN"
+        username: ""
+        password: ""
+
+    logger:
+      level : "all"
+      stdout: true
